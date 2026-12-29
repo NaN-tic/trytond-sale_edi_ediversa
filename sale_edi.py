@@ -230,6 +230,19 @@ class SaleDescription(ModelSQL, ModelView):
         self.description = message.pop(0) if message else ''
         self.type_ = None
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.type_:
+            field = type(self).type_
+            parts.append(field.translated().__get__(self, type(self)))
+        if self.sale:
+            parts.append(self.sale.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('sale.rec_name', *clause[1:])]
+
 
 class EdiSaleReference(ModelSQL, ModelView):
     'Sale Reference'
@@ -268,6 +281,19 @@ class EdiSaleReference(ModelSQL, ModelView):
         res = Model.search([('number', '=', self.reference)], limit=1)
         self.origin = res[0] if res else None
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.reference:
+            parts.append(self.reference)
+        if self.type_:
+            field = type(self).type_
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('reference', *clause[1:])]
+
 
 class PIALIN(ModelSQL, ModelView):
     'Edi Sale Line PIALIN'
@@ -294,6 +320,22 @@ class PIALIN(ModelSQL, ModelView):
         readonly=True)
     description = fields.Char('Description', readonly=True)
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.code:
+            parts.append(self.code)
+        if self.description:
+            parts.append(self.description)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('code', *clause[1:]),
+            ('description', *clause[1:]),
+            ]
+
 
 class SaleEdiLineQty(ModelSQL, ModelView):
     'Invoice Edi Line Qty'
@@ -308,6 +350,15 @@ class SaleEdiLineQty(ModelSQL, ModelView):
     conditions = fields.Selection([(None, ''), ('81E', 'Invoice but not send'),
         ('82E', 'Send but no Invoice'), ('83E', 'Send full sale')],
         'Especial Conditions', readonly=True)
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        if self.type_:
+            field = type(self).type_
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
 
 
 class SaleEdiTax(ModelSQL, ModelView):
@@ -326,6 +377,15 @@ class SaleEdiTax(ModelSQL, ModelView):
         # TODO: Not implementd, now use product tax
         pass
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.type_:
+            field = type(self).type_
+            parts.append(field.translated().__get__(self, type(self)))
+        if self.percent is not None:
+            parts.append(str(self.percent))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
 
 class SaleEdiDiscount(ModelSQL, ModelView):
     'Sale Edi discount'
@@ -342,6 +402,15 @@ class SaleEdiDiscount(ModelSQL, ModelView):
     sale_edi = fields.Many2One('edi.sale', 'Sale Edi',
          ondelete='CASCADE', readonly=True)
     line = fields.Many2One('edi.sale.line', 'Edi sle Line', ondelete='CASCADE')
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.amount is not None:
+            parts.append(str(self.amount))
+        if self.type_:
+            field = type(self).type_
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
 
 
 class SaleEdiLine(ModelSQL, ModelView):
@@ -552,6 +621,22 @@ class SaleEdiLine(ModelSQL, ModelView):
             return
         product = barcode[0].product
         self.product = product
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.code:
+            parts.append(self.code)
+        if self.product:
+            parts.append(self.product.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('code', *clause[1:]),
+            ('product.rec_name', *clause[1:]),
+            ]
 
 
 class SaleEdi(ModelSQL, ModelView):
