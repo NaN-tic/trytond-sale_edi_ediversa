@@ -809,3 +809,55 @@ msgstr "Dates"
 msgctxt "view:edi.sale:"
 msgid "Information"
 msgstr "Informació"
+
+msgctxt "field:edi.sale,document_type:"
+msgid "Document Type"
+msgstr "Tipus de document"
+
+msgctxt "model:edi.sale,string:"
+msgid "Edi Sale"
+msgstr "Venda EDI"
+
+msgctxt "model:edi.sale.description,string:"
+msgid "Edi Sale Description"
+msgstr "Descripció de la venda EDI"
+
+msgctxt "model:edi.sale.discount,string:"
+msgid "Edi Sale Discount"
+msgstr "Descompte de la venda EDI"
+
+msgctxt "model:edi.sale.line,string:"
+msgid "Edi Sale Line"
+msgstr "Línia de venda EDI"
+
+msgctxt "model:edi.sale.line.pialin,string:"
+msgid "Edi Sale Line Pialin"
+msgstr "PIALIN de la línia de venda EDI"
+
+msgctxt "model:edi.sale.line.quantity,string:"
+msgid "Edi Sale Line Quantity"
+msgstr "Quantitat de la línia de venda EDI"
+
+msgctxt "model:edi.sale.party,string:"
+msgid "Edi Sale Party"
+msgstr "Tercer de la venda EDI"
+
+msgctxt "model:edi.sale.reference,string:"
+msgid "Edi Sale Reference"
+msgstr "Referència de la venda EDI"
+
+msgctxt "model:edi.sale.tax,string:"
+msgid "Edi Sale Tax"
+msgstr "Impost de la venda EDI"
+
+msgctxt "model:ir.rule.group,name:rule_group_edi_sale"
+msgid "User in company"
+msgstr "Usuari de l'empresa"
+
+msgctxt "selection:edi.sale.line,code_type:"
+msgid "EAN.UCC"
+msgstr "EAN.UCC"
+
+msgctxt "selection:edi.sale.line.pialin,qualifier:"
+msgid "Large description with free format"
+msgstr "Descripció extensa en format lliure"
